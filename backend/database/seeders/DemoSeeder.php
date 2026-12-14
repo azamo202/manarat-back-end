@@ -172,6 +172,11 @@ class DemoSeeder extends Seeder
         }
     }
 
+    /**
+     * Demo accounts always end up with the documented password, even when
+     * the account already existed (e.g. the admin created by DatabaseSeeder
+     * with a random password). Safe: this seeder refuses to run in production.
+     */
     private function user(string $email, string $name, string $phone, bool $admin): User
     {
         $user = User::firstOrNew(['email' => $email]);
@@ -181,11 +186,12 @@ class DemoSeeder extends Seeder
                 'full_name' => $name,
                 'phone_number' => $phone,
                 'city' => 'المدينة المنورة',
-                'password' => 'password',
             ]);
-            $user->is_admin = $admin;
-            $user->save();
         }
+
+        $user->password = 'password';
+        $user->is_admin = $admin;
+        $user->save();
 
         return $user;
     }

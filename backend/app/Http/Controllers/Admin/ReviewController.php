@@ -84,7 +84,8 @@ class ReviewController extends Controller
                 $answer->update([
                     'points_earned' => $grade['points_earned'],
                     'is_correct' => $max > 0 && $grade['points_earned'] >= $max,
-                    'feedback' => $grade['feedback'] ?? $answer->feedback,
+                    // A missing key keeps the old note; an explicit null clears it.
+                    'feedback' => array_key_exists('feedback', $grade) ? $grade['feedback'] : $answer->feedback,
                     'graded_at' => now(),
                 ]);
             }

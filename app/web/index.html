@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!--
+  No dir="rtl" here on purpose: Flutter lays out its own text direction, and an
+  RTL document shifts the accessibility tree and the native text inputs it
+  positions by their own width, away from where they are drawn.
+-->
+<html lang="ar">
+<head>
+  <!-- Replaced at build time by `flutter build web --base-href`. -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="منارة التوحيد والسنة — منصة علمية: دروس مرئية مرتّبة، ملاحظات خاصة، واختبارات تقيس الفهم.">
+  <meta name="theme-color" content="#1F3550">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="منارة التوحيد">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <title>منارة التوحيد والسنة</title>
+
+  <style>
+    html, body { height: 100%; margin: 0; background: #F7F4ED; }
+    @media (prefers-color-scheme: dark) { html, body { background: #0F141B; } }
+    /* Shown until the app has painted its first frame. */
+    #boot {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 28px;
+      transition: opacity .25s ease;
+    }
+    #boot img { width: 96px; height: 96px; border-radius: 50%; }
+    #boot .spinner {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 3px solid rgba(169, 130, 79, .25); border-top-color: #A9824F;
+      animation: spin .9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { #boot .spinner { animation-duration: 2.5s; } }
+  </style>
+</head>
+<body>
+  <div id="boot" role="status" aria-label="جارٍ تحميل التطبيق">
+    <img src="icons/Icon-192.png" alt="">
+    <div class="spinner"></div>
+  </div>
+  <noscript dir="rtl">يحتاج هذا التطبيق إلى تفعيل JavaScript في المتصفح.</noscript>
+
+  <script>
+    // Remove the boot screen once Flutter has rendered.
+    window.addEventListener('flutter-first-frame', function () {
+      var boot = document.getElementById('boot');
+      if (!boot) return;
+      boot.style.opacity = '0';
+      setTimeout(function () { boot.remove(); }, 300);
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

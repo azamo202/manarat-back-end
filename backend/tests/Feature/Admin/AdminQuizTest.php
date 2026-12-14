@@ -232,4 +232,54 @@ class AdminQuizTest extends TestCase
 
         $this->getJson("/api/quizzes/{$quiz->id}")->assertOk();
     }
+
+    public function test_media_questions_require_an_attachment(): void
+    {
+        Storage::fake('public');
+        Sanctum::actingAs($this->admin());
+        $payload = [
+            'type' => 'image_based',
+            'content' => 'ما اسم هذا المسجد؟',
+            'points' => 2,
+            'options' => json_encode([['content' => 'المسجد النبوي', 'is_correct' => true], ['content' => 'مسجد قباء', 'is_correct' => false]]),
+        ];
+
+        $this->post('/api/admin/questions', $payload, ['Accept' => 'application/json'])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors('media');
+
+        $id = $this->post('/api/admin/questions', $payload + ['media' => [UploadedFile::fake()->image('mosque.png')]], ['Accept' => 'application/json'])
+            ->assertCreated()
+            ->json('question.id');
+
+        // Editing later without re-uploading is fine: the stored image still counts.
+        $this->post("/api/admin/questions/{$id}", ['content' => 'نص جديد'] + $payload, ['Accept' => 'application/json'])
+            ->assertOk()
+            ->assertJsonCount(1, 'question.media');
+    }
+
+    public function test_teacher_feedback_can_be_edited_and_cleared(): void
+    {
+        $essay = $this->question('long_text', [], 10);
+        $quiz = $this->quizWith([$essay]);
+
+        Sanctum::actingAs($this->student());
+        $attemptId = $this->postJson("/api/quizzes/{$quiz->id}/attempts")->json('attempt.id');
+        $this->postJson("/api/quizzes/{$quiz->id}/attempts/{$attemptId}/submit", ['answers' => [
+            ['question_id' => $essay->id, 'answer_value' => ['text' => 'إجابة']],
+        ]])->assertOk();
+
+        Sanctum::actingAs($this->admin());
+        $resultId = QuizResult::firstOrFail()->id;
+        $answerId = $this->getJson("/api/admin/results/{$resultId}")->json('review.0.answer_id');
+        $grade = fn (array $extra) => $this->postJson("/api/admin/results/{$resultId}/grade", [
+            'grades' => [['answer_id' => $answerId, 'points_earned' => 8] + $extra],
+        ])->assertOk();
+
+        $grade(['feedback' => 'أحسنت'])->assertJsonPath('review.0.feedback', 'أحسنت');
+        // Re-grading without mentioning feedback leaves the note alone…
+        $grade([])->assertJsonPath('review.0.feedback', 'أحسنت');
+        // …and an explicit null removes it.
+        $grade(['feedback' => null])->assertJsonPath('review.0.feedback', null);
+    }
 }

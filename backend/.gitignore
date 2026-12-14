@@ -33,3 +33,5 @@ Thumbs.db
 /public/manifest.json
 /public/version.json
 /public/favicon.png
+/public/.last_build_id
+/public/flutter*.map

@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Admin;
 
 use App\Domain\Quiz\Enums\QuestionType;
+use App\Models\QuestionMedia;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
@@ -77,6 +78,10 @@ class QuestionRequest extends FormRequest
                     ?: $fail('أضف الإجابة الصحيحة لكل فراغ.'),
                 default => null,
             };
+
+            if ($type->requiresMedia() && ! $this->hasFile('media') && ! $this->existingQuestionHasMedia()) {
+                $validator->errors()->add('media', 'هذا النوع من الأسئلة يحتاج ملفاً مرفقاً (صورة أو مقطعاً).');
+            }
         }];
     }
 
@@ -86,6 +91,14 @@ class QuestionRequest extends FormRequest
      *
      * @return list<array{content:string,is_correct:bool,order_number:int,match_target:?string}>
      */
+    /** On update, media uploaded earlier still counts. */
+    private function existingQuestionHasMedia(): bool
+    {
+        $id = $this->route('id');
+
+        return $id !== null && QuestionMedia::where('question_id', (int) $id)->exists();
+    }
+
     public function optionRows(): array
     {
         $type = QuestionType::from($this->input('type'));

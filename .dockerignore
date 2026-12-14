@@ -1,0 +1,30 @@
+.git
+.github
+**/.DS_Store
+
+# Flutter: build outputs and native projects are not needed for the web image
+app/build
+app/.dart_tool
+app/android
+app/ios
+app/macos
+app/windows
+app/linux
+
+# Laravel: never bake local state or secrets into the image
+backend/vendor
+backend/node_modules
+backend/.env
+backend/.env.*
+!backend/.env.example
+backend/database/*.sqlite
+backend/storage/logs/*
+backend/storage/framework/cache/data/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+backend/storage/app/public/*
+backend/public/storage
+backend/public/index.html
+backend/public/main.dart.js
+backend/public/assets
+backend/public/canvaskit
