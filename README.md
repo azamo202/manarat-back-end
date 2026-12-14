@@ -60,7 +60,7 @@ cd backend && php artisan test        # اختبارات الخادم
 cd app && flutter analyze && flutter test   # فحص وتحليل التطبيق
 ```
 
-تعمل هذه الفحوص تلقائياً على GitHub عند كل دفع (`.github/workflows/ci.yml`)، ومعها بناء نسخة الويب وملف APK لأندرويد.
+تعمل هذه الفحوص تلقائياً على GitHub عند كل طلب دمج (Pull Request) وعند الدفع إلى الفرع الرئيسي (`.github/workflows/ci.yml`)، ومعها بناء نسخة الويب وملف APK لأندرويد.
 
 ## النشر
 
