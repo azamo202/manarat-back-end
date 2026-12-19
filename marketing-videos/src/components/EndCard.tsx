@@ -2,12 +2,14 @@ import React from 'react';
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import { colors, fonts } from '../brand';
 
+/** Official Arabic badges of the two stores the app is published on (public/brand). */
+export const STORE_BADGES = ['google-play-ar.png', 'app-store-ar.svg'];
+
 /**
  * Closing scene: emblem, app name, one line, and the store badge.
  *
- * `badges` lists image files in public/brand (official store badges). It is
- * empty until the stores the app is really published on are confirmed — the
- * card never shows a store the app is not on.
+ * `badges` lists image files in public/brand (official store badges). List only
+ * the stores the app is really on — the card never shows any other.
  */
 export const EndCard: React.FC<{ from: number; line: string; cta: string; badges?: string[] }> = ({ from, line, cta, badges = [] }) => {
   const frame = useCurrentFrame() - from;
@@ -56,9 +58,9 @@ export const EndCard: React.FC<{ from: number; line: string; cta: string; badges
         </div>
       </div>
       {badges.length > 0 ? (
-        <div style={{ position: 'absolute', top: 1340, display: 'flex', gap: 28, ...rise(26) }}>
+        <div style={{ position: 'absolute', top: 1352, display: 'flex', alignItems: 'center', gap: 36, direction: 'ltr', ...rise(26) }}>
           {badges.map((file) => (
-            <Img key={file} src={staticFile('brand/' + file)} style={{ height: 112 }} />
+            <Img key={file} src={staticFile('brand/' + file)} style={{ height: 104 }} />
           ))}
         </div>
       ) : null}

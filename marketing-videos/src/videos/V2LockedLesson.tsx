@@ -3,7 +3,7 @@ import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
 import { colors, loadBrandFonts } from '../brand';
 import { Backdrop } from '../components/Backdrop';
 import { Captions, type Caption } from '../components/Captions';
-import { EndCard } from '../components/EndCard';
+import { EndCard, STORE_BADGES } from '../components/EndCard';
 import { Phone, type CameraKey, type Highlight, type Segment, type Tap } from '../components/Phone';
 import flow from '../../public/captures/v2-flow.json';
 import unlocked from '../../public/captures/v2-unlocked.json';
@@ -110,7 +110,7 @@ export const V2LockedLesson: React.FC = () => {
         </AbsoluteFill>
       </AbsoluteFill>
       <Captions captions={captions} top={1270} />
-      <EndCard from={END} line="علمٌ نافع · منهجٌ راسخ" cta="حمّل التطبيق وابدأ درسك الأول" />
+      <EndCard from={END} line="علمٌ نافع · منهجٌ راسخ" cta="حمّل التطبيق وابدأ درسك الأول" badges={STORE_BADGES} />
     </AbsoluteFill>
   );
 };
