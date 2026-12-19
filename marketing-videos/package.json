@@ -1,0 +1,21 @@
+{
+  "name": "manarat-marketing-videos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Short vertical marketing videos for the Manarat app (Remotion project).",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "node render.mjs",
+    "capture:v2": "node capture/v2-locked-lesson.js"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.550",
+    "@remotion/cli": "^4.0.550",
+    "@remotion/renderer": "^4.0.550",
+    "@types/react": "^19.3.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.550",
+    "typescript": "^7.1.2"
+  }
+}

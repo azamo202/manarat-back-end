@@ -1,0 +1,154 @@
+{
+  "fps": 30,
+  "frames": 936,
+  "view": {
+    "width": 360,
+    "height": 780
+  },
+  "scale": 3,
+  "events": [
+    {
+      "frame": 18,
+      "label": "scroll-to-curriculum",
+      "type": "drag",
+      "x": 180,
+      "y1": 600,
+      "y2": 150,
+      "frames": 14
+    },
+    {
+      "frame": 81,
+      "label": "curriculum"
+    },
+    {
+      "frame": 111,
+      "label": "tap-locked-lesson",
+      "type": "tap",
+      "x": 180,
+      "y": 457
+    },
+    {
+      "frame": 217,
+      "label": "snackbar-hold-end"
+    },
+    {
+      "frame": 283,
+      "label": "before-open-lesson"
+    },
+    {
+      "frame": 298,
+      "label": "tap-lesson-1",
+      "type": "tap",
+      "x": 180,
+      "y": 371
+    },
+    {
+      "frame": 368,
+      "label": "lesson"
+    },
+    {
+      "frame": 392,
+      "label": "tap-to-quiz",
+      "type": "tap",
+      "x": 80,
+      "y": 455
+    },
+    {
+      "frame": 450,
+      "label": "quiz-page"
+    },
+    {
+      "frame": 465,
+      "label": "tap-start-quiz",
+      "type": "tap",
+      "x": 280,
+      "y": 572
+    },
+    {
+      "frame": 499,
+      "label": "tap-confirm-start",
+      "type": "tap",
+      "x": 93,
+      "y": 437
+    },
+    {
+      "frame": 557,
+      "label": "question-1"
+    },
+    {
+      "frame": 569,
+      "label": "answer-1",
+      "type": "tap",
+      "x": 180,
+      "y": 220
+    },
+    {
+      "frame": 600,
+      "label": "next-1",
+      "type": "tap",
+      "x": 48,
+      "y": 742
+    },
+    {
+      "frame": 631,
+      "label": "question-2"
+    },
+    {
+      "frame": 631,
+      "label": "answer-2",
+      "type": "tap",
+      "x": 275,
+      "y": 220
+    },
+    {
+      "frame": 659,
+      "label": "next-2",
+      "type": "tap",
+      "x": 48,
+      "y": 742
+    },
+    {
+      "frame": 690,
+      "label": "question-3"
+    },
+    {
+      "frame": 690,
+      "label": "answer-3a",
+      "type": "tap",
+      "x": 180,
+      "y": 250
+    },
+    {
+      "frame": 705,
+      "label": "answer-3b",
+      "type": "tap",
+      "x": 180,
+      "y": 313
+    },
+    {
+      "frame": 720,
+      "label": "answer-3c",
+      "type": "tap",
+      "x": 180,
+      "y": 377
+    },
+    {
+      "frame": 748,
+      "label": "tap-submit",
+      "type": "tap",
+      "x": 48,
+      "y": 742
+    },
+    {
+      "frame": 782,
+      "label": "tap-confirm-submit",
+      "type": "tap",
+      "x": 110,
+      "y": 450
+    },
+    {
+      "frame": 891,
+      "label": "result"
+    }
+  ]
+}
