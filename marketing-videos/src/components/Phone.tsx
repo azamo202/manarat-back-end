@@ -7,7 +7,7 @@ export const SCREEN = { width: 360, height: 780 };
 /** Stage pixels per logical pixel at zoom 1. */
 export const K = 800 / SCREEN.width;
 /** Stage point the camera keeps its focus on. */
-const ANCHOR = { x: 540, y: 650 };
+export const ANCHOR = { x: 540, y: 650 };
 const BEZEL = 16;
 
 /** A stretch of a recorded clip played at a place in the video. */
@@ -22,6 +22,8 @@ export type Segment = {
   frames: number;
   /** Cross-fade from the previous stretch, in frames. */
   fade?: number;
+  /** Playback speed of the recording (default 1). */
+  rate?: number;
 };
 
 /** Where the camera looks (logical screen coordinates) and how close. */
@@ -35,7 +37,7 @@ export type Highlight = { from: number; to: number; x: number; y: number; width:
 
 const ease = Easing.bezier(0.45, 0, 0.2, 1);
 
-const cameraAt = (keys: CameraKey[], frame: number) => {
+export const cameraAt = (keys: CameraKey[], frame: number) => {
   if (frame <= keys[0].f) return keys[0];
   for (let i = 1; i < keys.length; i++) {
     const a = keys[i - 1];
@@ -48,8 +50,8 @@ const cameraAt = (keys: CameraKey[], frame: number) => {
   return keys[keys.length - 1];
 };
 
-const TapRing: React.FC<{ x: number; y: number; age: number }> = ({ x, y, age }) => {
-  const t = Math.min(1, Math.max(0, age / 16));
+const TapRing: React.FC<{ x: number; y: number; age: number; life: number }> = ({ x, y, age, life }) => {
+  const t = Math.min(1, Math.max(0, age / life));
   const size = interpolate(t, [0, 1], [46, 150], { easing: Easing.out(Easing.cubic) });
   const opacity = interpolate(t, [0, 0.15, 1], [0, 1, 0]);
   return (
@@ -76,7 +78,9 @@ export const Phone: React.FC<{
   highlights?: Highlight[];
   /** 0 → on stage, 1 → gone (used for the exit). */
   exit?: number;
-}> = ({ segments, camera, taps = [], highlights = [], exit = 0 }) => {
+  /** Frames a tap's ring lasts. Short when taps change the page, so the ring is gone before the new page is up. */
+  tapLife?: number;
+}> = ({ segments, camera, taps = [], highlights = [], exit = 0, tapLife = 16 }) => {
   const frame = useCurrentFrame();
   const cam = cameraAt(camera, frame);
   const left = ANCHOR.x - cam.x * K * cam.zoom;
@@ -123,6 +127,7 @@ export const Phone: React.FC<{
                 <OffthreadVideo
                   src={staticFile('captures/' + segment.clip)}
                   trimBefore={segment.from}
+                  playbackRate={segment.rate ?? 1}
                   muted
                   style={{ width, height, display: 'block' }}
                 />
@@ -157,10 +162,10 @@ export const Phone: React.FC<{
         {segments.flatMap((segment, index) => {
           const local = frame - segment.at;
           if (local < 0 || local >= segment.frames) return [];
-          const source = segment.from + local;
+          const source = segment.from + local * (segment.rate ?? 1);
           return taps
-            .filter((tap) => tap.clip === segment.clip && source >= tap.frame - 1 && source <= tap.frame + 16)
-            .map((tap, i) => <TapRing key={`${index}-${i}`} x={tap.x} y={tap.y} age={source - tap.frame + 1} />);
+            .filter((tap) => tap.clip === segment.clip && source >= tap.frame - 1 && source <= tap.frame + tapLife * (segment.rate ?? 1))
+            .map((tap, i) => <TapRing key={`${index}-${i}`} x={tap.x} y={tap.y} age={(source - tap.frame) / (segment.rate ?? 1) + 1} life={tapLife} />);
         })}
       </div>
     </div>

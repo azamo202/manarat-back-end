@@ -1,0 +1,161 @@
+{
+  "voice": "Piper ar_JO-kareem-medium (synthetic)",
+  "fps": 30,
+  "frames": 722,
+  "endCardFrame": 597,
+  "sentences": [
+    {
+      "startFrame": 5,
+      "endFrame": 90,
+      "seconds": 2.83,
+      "pauseFrames": [],
+      "heardByWhisper": "أين فوائد درس الأسبوع الماضي؟",
+      "lettersOff": 0
+    },
+    {
+      "startFrame": 98,
+      "endFrame": 237,
+      "seconds": 4.62,
+      "pauseFrames": [
+        [
+          153,
+          159
+        ],
+        [
+          210,
+          213
+        ]
+      ],
+      "heardByWhisper": "قديماً ورقة هنا وملاحظة هناك ثم تضيع",
+      "lettersOff": 0
+    },
+    {
+      "startFrame": 245,
+      "endFrame": 349,
+      "seconds": 3.47,
+      "pauseFrames": [
+        [
+          265,
+          271
+        ],
+        [
+          345,
+          347
+        ]
+      ],
+      "heardByWhisper": "واليوم لكل درس دفتره الخاص بك",
+      "lettersOff": 0
+    },
+    {
+      "startFrame": 357,
+      "endFrame": 486,
+      "seconds": 4.31,
+      "pauseFrames": [
+        [
+          362,
+          365
+        ],
+        [
+          466,
+          468
+        ]
+      ],
+      "heardByWhisper": "تكتب الفائدة وأنت تشاهد فتحفظ تلقائية",
+      "lettersOff": 1
+    },
+    {
+      "startFrame": 494,
+      "endFrame": 589,
+      "seconds": 3.18,
+      "pauseFrames": [
+        [
+          552,
+          557
+        ],
+        [
+          557,
+          561
+        ]
+      ],
+      "heardByWhisper": "وتعود إليها متى شئت في مكانها",
+      "lettersOff": 0
+    },
+    {
+      "startFrame": 607,
+      "endFrame": 700,
+      "seconds": 3.09,
+      "pauseFrames": [
+        [
+          621,
+          626
+        ],
+        [
+          640,
+          643
+        ],
+        [
+          644,
+          648
+        ],
+        [
+          666,
+          671
+        ]
+      ],
+      "heardByWhisper": "حمل التطبيق منارة التوحيد والسنة",
+      "lettersOff": 0
+    }
+  ],
+  "captions": [
+    {
+      "from": 3,
+      "to": 94,
+      "text": "أين فوائد درس الأسبوع الماضي؟"
+    },
+    {
+      "from": 96,
+      "to": 156,
+      "text": "قديمًا: ورقةٌ هنا"
+    },
+    {
+      "from": 157,
+      "to": 210,
+      "text": "وملاحظةٌ هناك"
+    },
+    {
+      "from": 211,
+      "to": 241,
+      "text": "ثم تضيع"
+    },
+    {
+      "from": 243,
+      "to": 268,
+      "text": "واليوم"
+    },
+    {
+      "from": 269,
+      "to": 353,
+      "text": "لكل درس دفتره الخاص بك"
+    },
+    {
+      "from": 355,
+      "to": 435,
+      "text": "تكتب الفائدة وأنت تشاهد"
+    },
+    {
+      "from": 436,
+      "to": 490,
+      "text": "فتُحفظ تلقائيًا"
+    },
+    {
+      "from": 492,
+      "to": 554,
+      "text": "وتعود إليها متى شئت"
+    },
+    {
+      "from": 555,
+      "to": 593,
+      "text": "في مكانها"
+    }
+  ]
+}

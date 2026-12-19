@@ -1,0 +1,145 @@
+{
+  "fps": 30,
+  "frames": 1021,
+  "view": {
+    "width": 360,
+    "height": 780
+  },
+  "scale": 3,
+  "events": [
+    {
+      "frame": 75,
+      "label": "lesson"
+    },
+    {
+      "frame": 90,
+      "label": "tap-to-quiz",
+      "type": "tap",
+      "x": 80,
+      "y": 455
+    },
+    {
+      "frame": 148,
+      "label": "quiz-page"
+    },
+    {
+      "frame": 208,
+      "label": "tap-start-quiz",
+      "type": "tap",
+      "x": 280,
+      "y": 572
+    },
+    {
+      "frame": 245,
+      "label": "tap-confirm-start",
+      "type": "tap",
+      "x": 93,
+      "y": 437
+    },
+    {
+      "frame": 303,
+      "label": "question-1"
+    },
+    {
+      "frame": 327,
+      "label": "answer-1",
+      "type": "tap",
+      "x": 180,
+      "y": 220
+    },
+    {
+      "frame": 379,
+      "label": "next-1",
+      "type": "tap",
+      "x": 48,
+      "y": 742
+    },
+    {
+      "frame": 410,
+      "label": "question-2"
+    },
+    {
+      "frame": 422,
+      "label": "answer-2",
+      "type": "tap",
+      "x": 275,
+      "y": 220
+    },
+    {
+      "frame": 462,
+      "label": "next-2",
+      "type": "tap",
+      "x": 48,
+      "y": 742
+    },
+    {
+      "frame": 493,
+      "label": "question-3"
+    },
+    {
+      "frame": 505,
+      "label": "answer-3a",
+      "type": "tap",
+      "x": 180,
+      "y": 250
+    },
+    {
+      "frame": 523,
+      "label": "answer-3b",
+      "type": "tap",
+      "x": 180,
+      "y": 313
+    },
+    {
+      "frame": 541,
+      "label": "answer-3c",
+      "type": "tap",
+      "x": 180,
+      "y": 377
+    },
+    {
+      "frame": 593,
+      "label": "tap-submit",
+      "type": "tap",
+      "x": 48,
+      "y": 742
+    },
+    {
+      "frame": 630,
+      "label": "tap-confirm-submit",
+      "type": "tap",
+      "x": 110,
+      "y": 450
+    },
+    {
+      "frame": 730,
+      "label": "result"
+    },
+    {
+      "frame": 790,
+      "label": "scroll-to-review",
+      "type": "drag",
+      "x": 180,
+      "y1": 620,
+      "y2": 240,
+      "frames": 44
+    },
+    {
+      "frame": 901,
+      "label": "review"
+    },
+    {
+      "frame": 901,
+      "label": "scroll-review",
+      "type": "drag",
+      "x": 180,
+      "y1": 600,
+      "y2": 330,
+      "frames": 44
+    },
+    {
+      "frame": 1021,
+      "label": "end"
+    }
+  ]
+}

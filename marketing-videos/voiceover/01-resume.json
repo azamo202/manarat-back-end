@@ -1,0 +1,174 @@
+{
+  "voice": "Piper ar_JO-kareem-medium (synthetic)",
+  "fps": 30,
+  "frames": 748,
+  "endCardFrame": 633,
+  "sentences": [
+    {
+      "startFrame": 5,
+      "endFrame": 114,
+      "seconds": 3.63,
+      "pauseFrames": [
+        [
+          64,
+          67
+        ],
+        [
+          79,
+          81
+        ]
+      ],
+      "heardByWhisper": "كم سلسلة دروس بدأتها ولم تكملها؟",
+      "lettersOff": 0
+    },
+    {
+      "startFrame": 122,
+      "endFrame": 263,
+      "seconds": 4.71,
+      "pauseFrames": [
+        [
+          129,
+          132
+        ],
+        [
+          154,
+          159
+        ],
+        [
+          168,
+          171
+        ],
+        [
+          200,
+          203
+        ],
+        [
+          256,
+          260
+        ]
+      ],
+      "heardByWhisper": "مقطع هنا ومقطع هناك ثم تنسى أين توقفت",
+      "lettersOff": 0
+    },
+    {
+      "startFrame": 271,
+      "endFrame": 432,
+      "seconds": 5.36,
+      "pauseFrames": [
+        [
+          296,
+          301
+        ],
+        [
+          335,
+          339
+        ]
+      ],
+      "heardByWhisper": "في منارة التوحيد والسنة الدروس مرتبة درسا بعد درس.",
+      "lettersOff": 0
+    },
+    {
+      "startFrame": 440,
+      "endFrame": 517,
+      "seconds": 2.56,
+      "pauseFrames": [],
+      "heardByWhisper": "وتقدومك يحفظ تلقائيا",
+      "lettersOff": 0
+    },
+    {
+      "startFrame": 525,
+      "endFrame": 625,
+      "seconds": 3.34,
+      "pauseFrames": [
+        [
+          530,
+          533
+        ],
+        [
+          540,
+          545
+        ],
+        [
+          565,
+          568
+        ],
+        [
+          618,
+          621
+        ]
+      ],
+      "heardByWhisper": "تفتح التطبيق فتكمل من حيث توقفت",
+      "lettersOff": 0
+    },
+    {
+      "startFrame": 643,
+      "endFrame": 726,
+      "seconds": 2.78,
+      "pauseFrames": [
+        [
+          656,
+          659
+        ]
+      ],
+      "heardByWhisper": "حمل التطبيق وابدأ درسك الأول",
+      "lettersOff": 0
+    }
+  ],
+  "captions": [
+    {
+      "from": 3,
+      "to": 78,
+      "text": "كم سلسلةَ دروسٍ بدأتَها"
+    },
+    {
+      "from": 79,
+      "to": 118,
+      "text": "ولم تُكملها؟"
+    },
+    {
+      "from": 120,
+      "to": 156,
+      "text": "مقطعٌ هنا"
+    },
+    {
+      "from": 157,
+      "to": 200,
+      "text": "ومقطعٌ هناك"
+    },
+    {
+      "from": 201,
+      "to": 267,
+      "text": "ثم تنسى أين توقفت"
+    },
+    {
+      "from": 269,
+      "to": 336,
+      "text": "في منارة التوحيد والسنة"
+    },
+    {
+      "from": 337,
+      "to": 390,
+      "text": "الدروس مرتّبة"
+    },
+    {
+      "from": 391,
+      "to": 436,
+      "text": "درسًا بعد درس"
+    },
+    {
+      "from": 438,
+      "to": 521,
+      "text": "وتقدّمك يُحفظ تلقائيًا"
+    },
+    {
+      "from": 523,
+      "to": 565,
+      "text": "تفتح التطبيق"
+    },
+    {
+      "from": 566,
+      "to": 629,
+      "text": "فتُكمل من حيث توقفت"
+    }
+  ]
+}

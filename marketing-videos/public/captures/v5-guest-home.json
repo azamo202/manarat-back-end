@@ -1,0 +1,28 @@
+{
+  "fps": 30,
+  "frames": 246,
+  "view": {
+    "width": 360,
+    "height": 780
+  },
+  "scale": 3,
+  "events": [
+    {
+      "frame": 105,
+      "label": "hero"
+    },
+    {
+      "frame": 105,
+      "label": "slow-scroll",
+      "type": "drag",
+      "x": 180,
+      "y1": 640,
+      "y2": 250,
+      "frames": 50
+    },
+    {
+      "frame": 246,
+      "label": "end"
+    }
+  ]
+}

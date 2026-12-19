@@ -1,0 +1,45 @@
+{
+  "fps": 30,
+  "frames": 428,
+  "view": {
+    "width": 360,
+    "height": 780
+  },
+  "scale": 3,
+  "events": [
+    {
+      "frame": 24,
+      "label": "scroll-to-notes",
+      "type": "drag",
+      "x": 180,
+      "y1": 620,
+      "y2": 300,
+      "frames": 18
+    },
+    {
+      "frame": 91,
+      "label": "notes"
+    },
+    {
+      "frame": 127,
+      "label": "tap-notes",
+      "type": "tap",
+      "x": 180,
+      "y": 600
+    },
+    {
+      "frame": 152,
+      "label": "typing",
+      "type": "type",
+      "text": "التوحيد هو إفراد الله تعالى بالعبادة."
+    },
+    {
+      "frame": 263,
+      "label": "typing-end"
+    },
+    {
+      "frame": 368,
+      "label": "saved"
+    }
+  ]
+}

@@ -31,9 +31,20 @@ async function signIn(browser, email, password) {
   return state;
 }
 
-async function openRecorder({ name, outDir, storageState, startPath }) {
+/** Calls the app's own API as the demo student (used only to set up a demo state). */
+async function api(pathname, body) {
+  const headers = { Accept: 'application/json', 'Content-Type': 'application/json' };
+  const login = await (await fetch(BASE + '/api/login', { method: 'POST', headers, body: JSON.stringify({ email: 'student@manarat.test', password: 'password' }) })).json();
+  const token = login.token || login.access_token || login.data.token;
+  const reply = await fetch(BASE + '/api' + pathname, { method: 'POST', headers: { ...headers, Authorization: 'Bearer ' + token }, body: JSON.stringify(body) });
+  if (!reply.ok) throw new Error(pathname + ' → ' + reply.status);
+  return reply.json();
+}
+
+/** `guest: true` records the app signed out; otherwise the demo student is signed in. */
+async function openRecorder({ name, outDir, storageState, startPath, guest = false }) {
   const browser = await chromium.launch();
-  const state = storageState || (await signIn(browser, 'student@manarat.test', 'password'));
+  const state = guest ? undefined : storageState || (await signIn(browser, 'student@manarat.test', 'password'));
   const ctx = await browser.newContext({
     viewport: VIEW, deviceScaleFactor: SCALE, locale: 'ar', isMobile: true, hasTouch: true, storageState: state,
   });
@@ -89,6 +100,15 @@ async function openRecorder({ name, outDir, storageState, startPath }) {
       }
       await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     },
+    /** Types into the focused field, one character every `frames` video frames. */
+    async type(text, frames = 3, label = 'type') {
+      events.push({ frame, label, type: 'type', text });
+      for (const ch of text) {
+        await page.keyboard.insertText(ch);
+        await rec.step(frames);
+      }
+      events.push({ frame, label: label + '-end' });
+    },
     async close() {
       fs.writeFileSync(path.join(outDir, name + '.json'), JSON.stringify({ fps: FPS, frames: frame, view: VIEW, scale: SCALE, events }, null, 2));
       await browser.close();
@@ -97,4 +117,4 @@ async function openRecorder({ name, outDir, storageState, startPath }) {
   return rec;
 }
 
-module.exports = { openRecorder, signIn, FPS, VIEW, SCALE, BASE };
+module.exports = { openRecorder, signIn, api, FPS, VIEW, SCALE, BASE };

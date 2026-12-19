@@ -1,0 +1,30 @@
+{
+  "fps": 30,
+  "frames": 307,
+  "view": {
+    "width": 360,
+    "height": 780
+  },
+  "scale": 3,
+  "events": [
+    {
+      "frame": 90,
+      "label": "home"
+    },
+    {
+      "frame": 105,
+      "label": "tap-continue",
+      "type": "tap",
+      "x": 180,
+      "y": 528
+    },
+    {
+      "frame": 187,
+      "label": "lesson"
+    },
+    {
+      "frame": 307,
+      "label": "end"
+    }
+  ]
+}

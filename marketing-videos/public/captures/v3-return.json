@@ -1,0 +1,48 @@
+{
+  "fps": 30,
+  "frames": 362,
+  "view": {
+    "width": 360,
+    "height": 780
+  },
+  "scale": 3,
+  "events": [
+    {
+      "frame": 18,
+      "label": "scroll-to-curriculum",
+      "type": "drag",
+      "x": 180,
+      "y1": 600,
+      "y2": 150,
+      "frames": 14
+    },
+    {
+      "frame": 99,
+      "label": "curriculum"
+    },
+    {
+      "frame": 117,
+      "label": "tap-lesson-1",
+      "type": "tap",
+      "x": 180,
+      "y": 371
+    },
+    {
+      "frame": 193,
+      "label": "lesson"
+    },
+    {
+      "frame": 205,
+      "label": "scroll-to-notes",
+      "type": "drag",
+      "x": 180,
+      "y1": 620,
+      "y2": 300,
+      "frames": 18
+    },
+    {
+      "frame": 272,
+      "label": "notes"
+    }
+  ]
+}
